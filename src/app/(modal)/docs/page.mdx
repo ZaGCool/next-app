@@ -1,0 +1,239 @@
+import ClientCom from "@/app/(modal)/demo/client-com";
+import RemoteCom from "@/app/(modal)/docs/remote-com";
+
+export const metadata = {
+  title: "文档",
+  description: "文档描述",
+  keywords: ["文档", "技术文档", "开发手册"],
+};
+
+<main className="mx-auto w-full max-w-5xl px-4 py-10 md:px-8">
+  <header className="relative overflow-hidden rounded-3xl border border-slate-200 bg-[radial-gradient(circle_at_top_left,#ffffff_0%,#e0f2fe_45%,#ecfeff_100%)] p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-cyan-300/30 blur-3xl" />
+    <div className="text-xs font-semibold tracking-[0.2em] text-cyan-700 dark:text-cyan-300">
+      INTERNAL DOCS
+    </div>
+    <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 dark:text-slate-100 md:text-5xl">
+      Next.js 项目开发文档
+    </h1>
+    <div className="mt-4 max-w-3xl text-sm leading-7 text-slate-700 dark:text-slate-300 md:text-base">
+      本文档汇总当前项目技术栈、常见报错、配置要点与开发注意事项，作为团队内部技术手册。
+    </div>
+    <div className="mt-6 grid gap-2 text-sm text-slate-700 dark:text-slate-300 md:grid-cols-3">
+      <div className="rounded-xl bg-white/70 px-4 py-2 backdrop-blur dark:bg-slate-800/80">Next.js 16 + Turbopack</div>
+      <div className="rounded-xl bg-white/70 px-4 py-2 backdrop-blur dark:bg-slate-800/80">App Router + PPR</div>
+      <div className="rounded-xl bg-white/70 px-4 py-2 backdrop-blur dark:bg-slate-800/80">Prisma + Better Auth</div>
+    </div>
+  </header>
+  <div className="mt-8 grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+    <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 lg:sticky lg:top-6">
+      <div className="text-xs font-semibold tracking-[0.15em] text-slate-500 dark:text-slate-400">
+        ON THIS PAGE
+      </div>
+      <nav className="mt-3 space-y-1 text-sm">
+        <a className="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" href="#基础说明">一、基础说明</a>
+        <a className="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" href="#代码示例">二、代码示例</a>
+        <a className="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" href="#项目关键配置与规则">三、关键配置与规则</a>
+        <a className="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" href="#技术栈清单">四、技术栈与链接</a>
+      </nav>
+      <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+        <div className="text-xs text-slate-500 dark:text-slate-400">提示：点击目录可快速跳转到对应章节。</div>
+      </div>
+    </aside>
+
+    <div>
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+          快速导航
+        </h2>
+        <div className="mt-4 grid gap-3 text-sm text-slate-700 dark:text-slate-300 md:grid-cols-2">
+          <a
+            href="#基础说明"
+            className="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+          >
+            一、基础说明
+          </a>
+          <a
+            href="#代码示例"
+            className="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+          >
+            二、代码示例
+          </a>
+          <a
+            href="#项目关键配置与规则"
+            className="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+          >
+            三、关键配置与规则
+          </a>
+          <a
+            href="#技术栈清单"
+            className="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+          >
+            四、技术栈与参考链接
+          </a>
+        </div>
+      </section>
+
+      <article className="prose prose-slate mt-6 max-w-none rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm prose-headings:scroll-mt-24 prose-headings:font-bold prose-h2:mt-10 prose-h2:border-b prose-h2:border-slate-200 prose-h2:pb-2 prose-h3:mt-8 prose-pre:rounded-xl prose-pre:border prose-pre:border-slate-200 prose-pre:bg-slate-950 prose-pre:text-slate-50 prose-table:block prose-table:w-full prose-table:overflow-x-auto prose-th:bg-slate-100 prose-th:px-3 prose-th:py-2 prose-td:px-3 prose-td:py-2 dark:prose-invert dark:border-slate-700 dark:bg-slate-900 dark:prose-h2:border-slate-700 dark:prose-th:bg-slate-800">
+    <blockquote className="not-prose rounded-xl border-l-4 border-cyan-500 bg-cyan-50 px-4 py-3 text-sm text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-100">
+      项目信息：Next.js 16 + Turbopack + App Router、TailwindCSS、Prisma + Postgres、Better Auth
+    </blockquote>
+
+    <h2 id="基础说明">一、基础说明</h2>
+
+    <div>
+      MDX = Markdown + JSX，在 Next.js 中配合 <code>@next/mdx</code> 使用；支持 markdown 语法，也可以直接嵌入 JSX，配合 Tailwind 写样式，适合技术文档、开发手册。
+    </div>
+
+    <h2 id="代码示例">二、代码示例</h2>
+
+    <h3>TypeScript 示例</h3>
+
+    ```tsx
+    import { useState } from "react";
+
+    export function Demo() {
+      const [count, setCount] = useState(0);
+      return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
+    }
+    ```
+
+    <h3>导入远程mdx引入的组件</h3>
+
+    <div className="not-prose overflow-hidden rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
+      <RemoteCom />
+    </div>
+
+    <h3>导入外部具有交互功能的组件</h3>
+
+    <div className="not-prose overflow-hidden rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
+      <ClientCom />
+    </div>
+
+    <h3>Prisma Model 示例</h3>
+
+    ```prisma
+    model Article {
+      id        String   @id @default(uuid())
+      title     String
+      slug      String   @unique
+      content   String
+      createdAt DateTime @default(now())
+    }
+    ```
+
+    <h3>终端命令</h3>
+
+    ```bash
+    # 安装 mdx 依赖
+    npm install @next/mdx mdx
+    ```
+
+    <h2 id="项目关键配置与规则">三、项目关键配置与规则</h2>
+
+    <h3>1. 静态导出 output: export 限制</h3>
+
+    <div className="not-prose my-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
+      <strong>⚠️ 重要提醒</strong>
+      <div className="mt-2 text-sm leading-6">
+        <code>output: export</code> 纯静态导出模式：不支持 Middleware、不支持 App Router API 后端接口。
+      </div>
+    </div>
+
+    <div className="not-prose my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-100">
+      <strong>✅ 推荐方案（本项目）</strong>
+      <div className="mt-2 text-sm leading-6">
+        移除 <code>output: "export"</code>，使用 Next.js 服务端模式部署到 Vercel / 独立服务器，正常使用 API、Middleware、Better Auth。
+      </div>
+    </div>
+
+    | 配置项                       | 静态导出 (output:export) | 说明                   |
+    | ---------------------------- | ------------------------ | ---------------------- |
+    | Middleware                   | ❌ 不支持                | 中间件依赖服务端运行时 |
+    | App Route API                | ❌ 不支持                | 无法运行实时数据库接口 |
+    | generateStaticParams         | ✅ 支持                  | 构建阶段预渲染页面     |
+    | Cache Components / use cache | ✅ 支持                  | 组件缓存、PPR 渲染     |
+
+    <h3>2. Catch-all 路由 [...id]</h3>
+
+    <div className="not-prose my-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-100">
+      <strong>❌ 报错要点</strong>
+      <div className="mt-2 text-sm leading-6">
+        捕获路由 <code>[...id]</code>，<code>generateStaticParams</code> 返回的 id 必须是数组，不能是字符串。
+      </div>
+    </div>
+
+    ```tsx
+    // ✅ 正确写法
+    export async function generateStaticParams() {
+      return [{ id: ["123"] }, { id: ["category", "news"] }];
+    }
+    ```
+
+    - <code>{'{id:["123"]}'}</code> → <code>/article/123</code>
+    - <code>{'{id:["category","news"]}'}</code> → <code>/article/category/news</code>
+
+    页面接收参数：
+
+    ```ts
+    type Props = {
+      params: Promise<{ id: string[] }>;
+    };
+    ```
+
+    <h3>3. PPR、cacheComponents、partialPrefetching</h3>
+
+    - <code>cacheComponents: true</code>：开启 <code>use cache</code> 组件缓存，同时启用 PPR（部分预渲染）
+    - <code>partialPrefetching: true</code>：开启 Link 预取，仅优化导航预加载，<strong>不控制 PPR 渲染</strong>
+    - 二者独立开关；可以开启 cacheComponents，关闭 partialPrefetching（迁移调试用）
+
+    <h3>4. 字体配置（Tailwind）</h3>
+
+    ```ts
+    // tailwind.config.ts
+    theme: {
+      extend: {
+        fontFamily: {
+          bbh: ['"BBH Hegarty"', 'sans-serif'],
+        }
+      }
+    }
+    ```
+
+    使用类名：<code>font-bbh</code>
+
+    <h3>5. 尺寸开发规范（Tailwind）</h3>
+
+    - 默认基准：<code>1rem = 16px</code>
+    - 标准档位：直接使用 <code>w-4 / w-6 / w-8</code>
+    - 非标尺寸：使用 arbitrary value
+      <br />
+      <code>w-[2.375rem]</code>：跟随字号缩放（推荐页面元素）
+      <br />
+      <code>w-[38px]</code>：固定像素（图标、头像、画布，不随字号放大）
+    - 提效工具：VSCode 插件 <code>px-to-tailwind-plus</code>，设计稿 px 一键转换
+
+    <h2 id="技术栈清单">四、技术栈清单与链接参考</h2>
+
+    <ul>
+      <li>Next.js 16 + Turbopack</li>
+      <li>TailwindCSS</li>
+      <li>Prisma + Postgres</li>
+      <li>Better Auth（登录注册、Github OAuth）</li>
+      <li>MDX 文档系统</li>
+    </ul>
+
+    <ul>
+      <li>
+        <a href="https://nextjs.org/docs">Next.js 官方文档</a>
+      </li>
+      <li>
+        <a href="https://mdxjs.com/">MDX 官方文档</a>
+      </li>
+    </ul>
+
+      </article>
+    </div>
+
+  </div>
+</main>

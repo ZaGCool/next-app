@@ -1,0 +1,4 @@
+# 请求文章列表
+GET http://localhost:3000/api/article
+
+
