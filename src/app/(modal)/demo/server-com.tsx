@@ -1,18 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
-import mysql, { RowDataPacket } from "mysql2/promise";
+// import mysql, { RowDataPacket } from "mysql2/promise";
 
-const db = mysql.createPool({
-  host: "localhost",
-  port: 3307,
-  user: "root",
-  password: "guo1991",
-  database: "user",
-  allowPublicKeyRetrieval: true,
-});
+// const db = mysql.createPool({
+//   host: "localhost",
+//   port: 3307,
+//   user: "root",
+//   password: "guo1991",
+//   database: "user",
+//   allowPublicKeyRetrieval: true,
+// });
 
 export default async function ServerCom() {
-  const [rows] = await db.query<RowDataPacket[]>("SELECT * FROM user");
+  // const [rows] = await db.query<RowDataPacket[]>("SELECT * FROM user");
   console.log(process.cwd());
   // 读取本地 JSON 文件
   const jsonFilePath = path.join(process.cwd(), "src", "lib", "data.json");
@@ -30,7 +30,7 @@ export default async function ServerCom() {
         <h2 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
           数据库用户列表
         </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {rows.map((row) => (
             <div
               key={row.id}
@@ -76,7 +76,7 @@ export default async function ServerCom() {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
       <div className="mt-6 w-full space-y-4">
         <h2 className="text-xl font-semibold">本地 JSON 数据：</h2>
